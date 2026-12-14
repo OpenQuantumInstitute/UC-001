@@ -1,0 +1,42 @@
+network:
+  inp_path: ../data/01_source/wdn_data/Hanoi/Hanoi.inp
+
+simulation:
+  time_windows:
+    mnf:  [7200,  14400]
+    peak: [25200, 32400]
+  sigma_sensor:
+    utility_logger: 0.02
+    iot_embedded:   0.06
+  active_sensor_tier: utility_logger
+  active_time_window: mnf
+  threshold_mode: residual_std
+  bin_representative: upper
+
+leak_bins:
+  tiny:   [0.00005, 0.0002]
+  small:  [0.0002,  0.001]
+  medium: [0.001,   0.005]
+  large:  [0.005,   0.05]
+
+optimiser:
+  k_override: null
+  bin_weights:
+    tiny:   3.0
+    small:  2.0
+    medium: 1.0
+    large:  0.5
+  milp_solver: CBC
+  milp_time_limit_sec: 300
+  greedy_candidate_nodes: null
+
+demand:
+  synthetic_fallback: true
+  synthetic_profile: residential_diurnal
+  demand_cv: 0.15
+
+placements:
+  root: data/placements/good
+
+cache:
+  force_rebuild: false
